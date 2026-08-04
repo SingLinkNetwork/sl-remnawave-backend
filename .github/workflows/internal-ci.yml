@@ -1,0 +1,32 @@
+name: Internal Backend CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Check and build Backend source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+          cache: npm
+      - run: npm ci
+      # Upstream 3.2.1 has existing oxfmt drift in untouched source files;
+      # keep the private mirror minimal and gate lint/build separately.
+      - run: npm run lint
+      - run: npm run migrate:generate
+      - run: npm run build
