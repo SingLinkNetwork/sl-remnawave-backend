@@ -13,6 +13,7 @@ env:
 
 jobs:
   send-tg-msg:
+    if: github.repository == 'remnawave/backend'
     name: Send TG message
     runs-on: ubuntu-latest
     steps:
@@ -30,6 +31,7 @@ jobs:
           title: 'Build started.'
 
   build-docker-images:
+    if: github.repository == 'remnawave/backend'
     name: Build ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -104,6 +106,7 @@ jobs:
           retention-days: 1
 
   merge:
+    if: github.repository == 'remnawave/backend'
     name: Merge & push manifests
     needs: [build-docker-images]
     runs-on: ubuntu-latest
@@ -152,6 +155,7 @@ jobs:
           docker buildx imagetools inspect ${{ env.GHCR_IMAGE }}:${{ github.ref_name }}
 
   create-release:
+    if: github.repository == 'remnawave/backend'
     needs: [merge]
     runs-on: ubuntu-latest
     steps:
@@ -209,6 +213,7 @@ jobs:
             - `ghcr.io/remnawave/backend:${{github.ref_name}}`
 
   send-finish-tg-msg:
+    if: github.repository == 'remnawave/backend'
     name: Send TG message
     needs: [merge, create-release]
     runs-on: ubuntu-latest
@@ -229,7 +234,7 @@ jobs:
   notify-on-error:
     runs-on: ubuntu-latest
     needs: [build-docker-images, merge, create-release]
-    if: failure()
+    if: github.repository == 'remnawave/backend' && failure()
     steps:
       - name: Checkout source code
         uses: actions/checkout@v7
