@@ -9,6 +9,7 @@ on:
 
 jobs:
   send-tg-msg:
+    if: github.repository == 'remnawave/backend'
     name: Send TG message
     runs-on: ubuntu-latest
     steps:
@@ -26,6 +27,7 @@ jobs:
           title: 'Pushing OpenAPI specs to R2...'
 
   push-openapi:
+    if: github.repository == 'remnawave/backend'
     name: Push OpenAPI specs to R2
     runs-on: ubuntu-latest
     steps:
@@ -63,6 +65,7 @@ jobs:
           destination-dir: ./docs/
 
   send-finish-tg-msg:
+    if: github.repository == 'remnawave/backend'
     name: Send TG message
     needs: [push-openapi]
     runs-on: ubuntu-latest
@@ -83,7 +86,7 @@ jobs:
   notify-on-error:
     runs-on: ubuntu-latest
     needs: [push-openapi]
-    if: failure()
+    if: github.repository == 'remnawave/backend' && failure()
     steps:
       - name: Checkout source code
         uses: actions/checkout@v2

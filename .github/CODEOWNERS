@@ -1,0 +1,5 @@
+# Internal repository ownership. Keep migrations and release changes reviewable.
+* @SingLinkNetwork
+/.github/ @SingLinkNetwork
+/docs/ @SingLinkNetwork
+/prisma/ @SingLinkNetwork

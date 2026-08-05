@@ -9,6 +9,9 @@ import nodeExternals from 'webpack-node-externals';
 const isDev = process.env.NODE_ENV !== 'production';
 const isGenDoc = process.env.BUILD_GEN_DOC === '1';
 const isSeed = process.env.BUILD_SEED === '1';
+const outputPath = process.env.RSPACK_OUTPUT_DIR
+    ? path.resolve(process.env.RSPACK_OUTPUT_DIR)
+    : path.resolve(import.meta.dirname, './dist');
 
 /**
  * @typedef {'api' | 'processor' | 'scheduler'} InstanceKey
@@ -62,6 +65,7 @@ export default defineConfig({
     target: 'node',
     entry: buildEntry(),
     output: {
+        path: outputPath,
         clean: true,
         filename: '[name].js',
     },
