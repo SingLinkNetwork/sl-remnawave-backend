@@ -1,0 +1,4 @@
+services:
+  remnawave:
+    volumes:
+      - ../sl-remnawave-frontend/dist:/opt/app/frontend:ro
