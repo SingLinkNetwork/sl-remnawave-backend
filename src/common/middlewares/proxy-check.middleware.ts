@@ -7,6 +7,10 @@ import { isDevelopment } from '@common/utils/startup-app';
 const logger = new Logger('ProxyCheckMiddleware');
 
 export function proxyCheckMiddleware(req: Request, res: Response, next: NextFunction) {
+    if (process.env.LOCAL_WSL2_DEV === 'true') {
+        return next();
+    }
+
     if (isDevelopment()) {
         return next();
     }
